@@ -1,6 +1,3 @@
-#ifndef MAP_H
-#define MAP_H
+#pragma once
 
 void print_hello(void);
-
-#endif
