@@ -4,15 +4,6 @@
 #include "player/player.h"
 
 
-typedef enum map_char {
-    PLAYER = '@',
-    ENEMY = 'x',
-    WALL = '#',
-    SPACE = ' ',
-    CHEST = 'C',
-    EXIT = 'E'
-} MapChar;
-
 enum map_flags {
     SPACE_FLAG,
     WALL_FLAG
@@ -54,7 +45,5 @@ void generate_walls(int width, int height, int **map_matrix, int v_count, int h_
 int generate_map(LevelMap *map, int min_size, int floor, MapChars *map_chars, Player *player);
 
 int generate_chests_arr(LevelMap *map)
-
-void show_map(LevelMap *map);
 
 void free_map(LevelMap *map);
