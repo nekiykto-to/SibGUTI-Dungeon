@@ -16,7 +16,7 @@ typedef enum {
 } ItemType;
 
 // Структура оружия: хранит тип и характеристики
-typedef struct {
+typedef struct Weapon {
     WeaponType type;   // тип оружия (меч, лук, посох)
     int damage;        // урон
     int range;         // дальность (для лука)
@@ -24,7 +24,7 @@ typedef struct {
 } Weapon;
 
 // Структура брони
-typedef struct {
+typedef struct Armor {
     int defense;       // показатель защиты
     int durability;    // прочность
 } Armor;
@@ -33,7 +33,7 @@ typedef struct {
 // Содержит общие поля (имя, тип) и union для специфичных данных.
 // Union позволяет хранить в одной области памяти только один из вариантов,
 // экономя память, так как предмет не может быть одновременно мечом и бронёй.
-typedef struct {
+typedef struct Item {
     char name[32];     // название предмета
     ItemType type;     // категория предмета (определяет, какое поле union активно)
 
@@ -49,7 +49,7 @@ typedef struct {
 #define MAX_INVENTORY_SIZE 20
 
 // Структура инвентаря: массив предметов и их текущее количество
-typedef struct {
+typedef struct Inventory {
     Item items[MAX_INVENTORY_SIZE];  // массив предметов
     int count;                       // сколько предметов сейчас в инвентаре
 } Inventory;

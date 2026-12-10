@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-#include "items.h"
+#include "items/items.h"
 
 // Инициализация инвентаря: счётчик предметов = 0
 void inventory_init(Inventory *inv) {
