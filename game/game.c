@@ -1,5 +1,15 @@
 #include "game/game.h"
 
+static char get_one_user_char(char *text) {
+    char ch;
+    printf("%s", text);
+    scanf(" %c", &ch);
+
+    clear_stdin_buf();
+
+    return ch;
+}
+
 void game_handle_input(LevelMap *map, char input_char) {
     int player_x_change = 0;
     int player_y_change = 0;
@@ -26,4 +36,36 @@ void game_handle_input(LevelMap *map, char input_char) {
         map->player.position.x = new_player_x;
         map->player.position.y = new_player_y;
     }
+}
+
+int run_game() {
+    unsigned int hp = 5;
+    int size = 10;
+
+    Player player = {
+        .max_hp = hp,
+        .hp = hp,
+        // .inventory = ... !!!
+        // .current_weapon = ... !!!
+        // .current_armor = ... !!!
+        .coins = 0
+    };
+
+    LevelMap level_map;
+    if (generate_map(&level_map, size, 1, &player) != 0) return 1;
+
+    int is_running = 1;
+    char user_ch;
+
+    show_map(&level_map);
+    user_ch = get_one_user_char("> ")
+
+    while (is_running) {
+        game_handle_input(&level_map, user_ch);
+
+        show_map(&level_map);
+        user_ch = get_one_user_char("> ")
+    }
+
+    return 0;
 }

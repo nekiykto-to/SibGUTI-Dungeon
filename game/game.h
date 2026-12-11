@@ -1,7 +1,10 @@
 #pragma once
 
 #include "map/map.h"
+#include "map/show/show.h"
 #include "player/player.h"
+#include "enemies/enemies.h"
+//...
 
 enum input_chars {
     UP = 'w',
@@ -14,3 +17,5 @@ enum input_chars {
 };
 
 void game_handle_input(LevelMap *map, char input_char);
+
+int run_game();
