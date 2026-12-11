@@ -1,9 +1,9 @@
 #pragma once
 
-#include "map/map.h"
-#include "items/items"
+#include "items/items.h"
+#include "common.h"
 
-typedef Player {
+typedef struct Player {
     Point position;
     unsigned int hp;
     unsigned int max_hp;

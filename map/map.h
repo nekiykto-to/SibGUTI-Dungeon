@@ -2,17 +2,13 @@
 
 #include "enemies/enemies.h"
 #include "player/player.h"
+#include "common.h"
 
 
 enum map_flags {
     SPACE_FLAG,
     WALL_FLAG
 };
-
-typedef struct Point {
-    int x;
-    int y;
-} Point;
 
 typedef struct Chest {
     Point position;
@@ -41,9 +37,11 @@ int is_empty_point(LevelMap *map, Point *point);
 
 void generate_walls(int width, int height, int **map_matrix, int v_count, int h_count);
 
+int generate_chests_arr(LevelMap *map);
+
+int generate_enemies_arr(LevelMap *map);
+
 // Использовать можно так: if (generate_map(...) != 0) return 1; (ошибка выделения памяти)
 int generate_map(LevelMap *map, int min_size, int floor, Player *player);
-
-int generate_chests_arr(LevelMap *map)
 
 void free_map(LevelMap *map);

@@ -2,6 +2,7 @@
 
 #include <stdio.h>
 #include "map/map.h"
+#include "common.h"
 
 static char *get_char_color(MapChar ch) {
     switch (ch) {

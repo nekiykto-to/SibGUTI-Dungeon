@@ -5,6 +5,7 @@
 #include "map/matrix/matrix.h"
 #include "enemies/enemies.h"
 #include "player/player.h"
+#include "common.h"
 
 Point generate_random_point(int width, int height) {
     Point point = {
@@ -100,6 +101,64 @@ void generate_walls(int width, int height, int **map_matrix, int v_count, int h_
     }
 }
 
+int generate_chests_arr(LevelMap *map) {
+    int chests_count = map->chests_count;
+
+    if (chests_count <= 0) {
+        map->chests = NULL;
+        return 1;
+    }
+
+    /*
+    При использовании calloc там будут лежать нули!
+    то есть изначально все сундуки будут находиться в позиции (0, 0), а там стены!
+    -> из-за этого всё будет ок!
+    */
+    map->chests = calloc(chests_count, sizeof(Chest));
+    if (map->chests == NULL) return 1;
+
+    for (int i = 0; i < chests_count; i++) {
+        Point position = generate_random_point(map->width, map->height);
+        while (!is_empty_point(map, &position)) {
+            position = generate_random_point(map->width, map->height);
+        }
+
+        // Компилятор уже знает, что map->chests - это указатель на Chest
+        map->chests[i].position = position; 
+    }
+
+    return 0;
+}
+
+int generate_enemies_arr(LevelMap *map) {
+    int enemies_count = map->enemies_count;
+
+    if (enemies_count <= 0) {
+        map->enemies = NULL;
+        return 1;
+    }
+
+    /*
+    При использовании calloc там будут лежать нули!
+    то есть изначально все враги будут находиться в позиции (0, 0), а там стены!
+    -> из-за этого всё будет ок!
+    */
+    map->enemies = calloc(enemies_count, sizeof(Enemy));
+    if (map->enemies == NULL) return 1;
+
+    for (int i = 0; i < enemies_count; i++) {
+        Point position = generate_random_point(map->width, map->height);
+        while (!is_empty_point(map, &position)) {
+            position = generate_random_point(map->width, map->height);
+        }
+
+        // Компилятор уже знает, что map->enemies - это указатель на Enemy
+        map->enemies[i].position = position; 
+    }
+
+    return 0;
+}
+
 int generate_map(LevelMap *map, int min_size, int floor, Player *player) {
     if (min_size < 5) min_size = 5;
     if (floor < 1) floor = 1;
@@ -107,7 +166,7 @@ int generate_map(LevelMap *map, int min_size, int floor, Player *player) {
     map->width = min_size * 2 + (rand() % (min_size / 5 * floor + 1));
     map->height = min_size + (rand() % (min_size / 10 * floor + 1));
 
-    map->map = generate_matrix((unsigned int) map->width, (unsigned int) map->height);
+    map->map = generate_matrix((unsigned int) map->height, (unsigned int) map->width);
     if (map->map == NULL) return 1;
 
     int v_walls_count = map->width / 5 - 1;
@@ -138,35 +197,6 @@ int generate_map(LevelMap *map, int min_size, int floor, Player *player) {
 
     // generate_enemies_arr() не написана!
     if (generate_enemies_arr(map) != 0) return 1;
-
-    return 0;
-}
-
-int generate_chests_arr(LevelMap *map) {
-    int chests_count = map->chests_count;
-
-    if (chests_count <= 0) {
-        map->chests = NULL;
-        return 1;
-    }
-
-    /*
-    При использовании calloc там будут лежать нули!
-    то есть изначально все сундуки будут находиться в позиции (0, 0), а там стены!
-    -> из-за этого всё будет ок!
-    */
-    map->chests = calloc(chests_count, sizeof(Chest));
-    if (map->chests == NULL) return 1;
-
-    for (int i = 0; i < chests_count; i++) {
-        Point position = generate_random_point(map->width, map->height);
-        while (!is_empty_point(map, &position)) {
-            position = generate_random_point(map->width, map->height);
-        }
-
-        // Компилятор уже знает, что map->chests - это указатель на Chest
-        map->chests[i].position = position; 
-    }
 
     return 0;
 }

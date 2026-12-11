@@ -3,16 +3,8 @@
 #include "map/map.h"
 #include "player/player.h"
 #include "map/show/show.h"
+#include "common.h"
 
-static char get_one_user_char(char *text) {
-    char ch;
-    printf("%s", text);
-    scanf(" %c", &ch);
-
-    clear_stdin_buf();
-
-    return ch;
-}
 
 void game_handle_input(LevelMap *map, char input_char) {
     int player_x_change = 0;
@@ -44,7 +36,7 @@ void game_handle_input(LevelMap *map, char input_char) {
 
 int run_game() {
     unsigned int hp = 5;
-    int size = 10;
+    int size = 20;
 
     Player player = {
         .max_hp = hp,
@@ -62,13 +54,13 @@ int run_game() {
     char user_ch;
 
     show_map(&level_map);
-    user_ch = get_one_user_char("> ")
+    user_ch = get_one_user_char("> ");
 
     while (is_running) {
         game_handle_input(&level_map, user_ch);
 
         show_map(&level_map);
-        user_ch = get_one_user_char("> ")
+        user_ch = get_one_user_char("> ");
     }
 
     return 0;
