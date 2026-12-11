@@ -4,7 +4,9 @@
 
 
 typedef struct Enemy {
-    // ...
+    Point position;
+
+    //...
 
 } Enemy;
 
