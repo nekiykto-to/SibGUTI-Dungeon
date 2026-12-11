@@ -1,5 +1,9 @@
 #include "game/game.h"
 
+#include "map/map.h"
+#include "player/player.h"
+#include "map/show/show.h"
+
 static char get_one_user_char(char *text) {
     char ch;
     printf("%s", text);

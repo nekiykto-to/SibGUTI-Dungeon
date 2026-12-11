@@ -1,5 +1,8 @@
 #include "enemies/enemies.h"
 
+#include "map/map.h"
+
+
 int generate_enemies_arr(LevelMap *map) {
     int enemies_count = map->enemies_count;
 

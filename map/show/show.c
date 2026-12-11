@@ -1,7 +1,7 @@
-#include <stdio.h>
-
 #include "map/show/show.h"
 
+#include <stdio.h>
+#include "map/map.h"
 
 static char *get_char_color(MapChar ch) {
     switch (ch) {

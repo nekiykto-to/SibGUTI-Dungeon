@@ -1,12 +1,13 @@
 #pragma once
 
 #include "map/map.h"
+#include "items/items"
 
 typedef Player {
     Point position;
     unsigned int hp;
     unsigned int max_hp;
-    Inventory inventory;
+    // Inventory inventory;
     Weapon current_weapon;
     Armor current_armor;
     unsigned int coins;

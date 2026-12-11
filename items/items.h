@@ -9,8 +9,3 @@ typedef Armor {
     //...
 
 } Armor;
-
-typedef Chest {
-    //...
-
-} Chest;

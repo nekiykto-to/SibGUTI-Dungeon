@@ -1,10 +1,10 @@
+#include "map/map.h"
+
 #include <stdio.h>
 #include <stdlib.h>
-
-#include "common.h"
-#include "map/map.h"
 #include "map/matrix/matrix.h"
 #include "enemies/enemies.h"
+#include "player/player.h"
 
 Point generate_random_point(int width, int height) {
     Point point = {
@@ -140,7 +140,6 @@ int generate_map(LevelMap *map, int min_size, int floor, Player *player) {
     if (generate_enemies_arr(map) != 0) return 1;
 
     return 0;
-
 }
 
 int generate_chests_arr(LevelMap *map) {
